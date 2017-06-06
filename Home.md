@@ -36,11 +36,6 @@ To launch the RHEM pipeline directly you can use the following launch file:
 ```sh
 roslaunch rhem_planner rhem_exploration.launch
 ```
-This will bring up:
-
-* **bsp_planner**: The planning pipeline node.
-* **rovio_node**: The estimation pipeline node.
-* **rovio_bsp_node**: The propagation pipeline node.
 
 To trigger a planning iteration a call to the respective *bsp_planner* service is required. This can be directly performed from the terminal:
 
