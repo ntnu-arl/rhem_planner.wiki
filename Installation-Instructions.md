@@ -10,7 +10,9 @@ git submodule sync --recursive
 git submodule update --init --recursive
 ```
 
-The **rhem_planner** stack also depends on [rovio_bsp](https://github.com/unr-arl/rovio_bsp), a *modified* version of the [Robust Visual-Inertial Odometry](https://github.com/ethz-asl/rovio) pipeline. This is included as a submodule, and will be downloaded and compiled alongside the stack (*Attention*: Sourcing the stack workspace will also source *rovio_bsp*, this will overlay any other version of *rovio* you might be using). 
+The **rhem_planner** stack also depends on [rovio_bsp](https://github.com/unr-arl/rovio_bsp), a *modified* version of the [Robust Visual-Inertial Odometry](https://github.com/ethz-asl/rovio) pipeline. This is included as a submodule, and will be downloaded and compiled alongside the stack.
+
+(*Attention*: Sourcing the stack workspace will also source *rovio_bsp*, this will overlay any other version of *rovio* you might be using.) 
 
 
 Navigate back to your ros catkin workspace folder and proceed with a Release build:
