@@ -60,7 +60,11 @@ This is the Next-Best-View volumetric exploration & probabilistic reobservation 
 
 #### *Uncertainty-aware Layer* ####
 
-This is the Uncertainty-aware Planning layer. This takes the first edge of *nbv_best* and resamples random trajectories in its vicinity. The respective topics are:
+This is the Uncertainty-aware Planning layer. This takes the first edge of *nbv_best* and resamples random trajectories in its vicinity, as visualized by:
+
+* **bsp_workspace** : The replanning workspace, a 3D-ellipsoid around and along the first edge of *nbv_best*.
+
+The replanning layer topics are:
 * **bsp_rrt** : The full set of RRT-sampled trajectories.
 * **bsp_best** : The best uncertainty-optimality gain trajectory that is selected.
 * **bsp_stats** : Annotation of each viewpoint-vertex with statistics (black: D-optimality metric gain up to this node, and some other extra fields, invisible, see rrt.hpp for details).
