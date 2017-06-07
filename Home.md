@@ -49,7 +49,7 @@ A demo case for use with experimental data is also provided. Launch files and co
 roslaunch rhem_demo/rhem_demo_icra17.launch
 ```
 
-More detailed explanations about the demo can be found under the respective "**How-to use Demo**" section of this wiki. Also, more details about the experimental setup, regarding the exploration scenario and the employed aerial robot and onboard sensors can be found at the relative publication:
+More detailed explanations about the demo can be found under the respective "**How to use Demo**" section of this wiki. Also, more details about the experimental setup, regarding the exploration scenario and the employed aerial robot and onboard sensors can be found at the relative publication:
 
 ```
 @inproceedings{papachristos2017uncertainty,
