@@ -1,4 +1,37 @@
+## Estimation & Propagation Parameters
+
+The following planner parameters correspond to the Estimation and Propagation pipelines' operation, as implemented in the [rovio_bsp](https://github.com/unr-arl/rovio_bsp) package (see *rovio_bsp/cfg/rovio.info*):
+
+* ```cam_FoVx``` : Horizontal Field-of-View opening of the camera sensor [deg], primarily used to evaluate Line-of-Sight visibility of locally tracked landmarks (against possible octomap occlusions) during propagation.
+* ```cam_FoVy``` :  Vertical Field-of-View opening of the camera sensor [deg], primarily used to evaluate Line-of-Sight visibility of locally tracked landmarks (against possible octomap occlusions) during propagation.
+* ```cam_FoVz``` : Max range of the camera sensor [m], primarily used to evaluate Line-of-Sight visibility of locally tracked landmarks (against far-away viewpoints) during propagation.
+* ```map_featureVisibilityThreshold``` : Occlusion checking threshold when performing octomap ray-casting.
+* ```bsp_Ts``` : Forward-simulation step sampling time used during propagation [s].
+
+(The above refer only to the additional parameters compared to the original [rovio](https://github.com/ethz-asl/rovio) pipeline.)
+
 ## Planner Parameters
+
+The following planner parameters correspond to the [volumetric_mapping](https://github.com/ethz-asl/volumetric_mapping) process, and are loaded by the **bsp_planner** node in the form of ros parameters (see provided *bsp_planner/launch/bsp_planner.launch*):
+
+### Mapping Parameters
+
+* ```tf_frame``` : The mapping frame.
+* ```treat_unknown_as_occupied``` :  Used for collision checking methods.
+* ```change_detection_enabled``` : Track map changes.
+* ```resolution``` : The mapping resolution.
+* ```visualize_min_z``` : MarkerArray visualization min z-coordinate.
+* ```visualize_max_z``` : MarkerArray visualization max z-coordinate.
+* ```sensor_max_range``` : Max range to consider valid measurement insertion.
+* ```probability_hit``` : Octomap hit probability.
+* ```probability_miss``` : Octomap miss probability.
+* ```threshold_min``` : Clamping threshold for min cell probability.
+* ```threshold_max``` : Clamping threshold for max cell probability.
+* ```threshold_occupancy``` : Probability threshold to consider cell as occupied.
+* ```map_publish_frequency``` : Throttled frequency to publish the map.  
+
+
+The following planner parameters correspond to the autonomous exploration behavior, and are loaded by the **bsp_planner** node from a yaml configuration file (see provided *bsp_planner/cfg/bsp_settings.yaml*):
 
 ### System Parameters
 
