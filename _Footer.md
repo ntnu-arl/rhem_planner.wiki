@@ -1,0 +1,1 @@
+Contact details: [Christos Papachristos](mailto:cpapachristos@unr.edu), [Shehryar Khattak](mailto:shehryar@nevada.unr.edu), [Kostas Alexis](mailto:kalexis@unr.edu), [Autonomous Robots Lab](http://www.autonomousrobotslab.com)
