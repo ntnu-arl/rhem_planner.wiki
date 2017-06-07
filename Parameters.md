@@ -22,14 +22,14 @@
 * ```nbvp/gain/occupied``` : Gain for visible *Occupied* voxels, used in combination with the probabilistic reobservation gain (double).
 * ```nbvp/gain/probabilistic``` : Gain for probabilistic reobservation of already mapped (*Free* or *Occupied*) voxels (double). 
 * ```nbvp/gain/zero``` : Zero-gain value, 0.0 (double).
-* ```nbvp/gain/range``` : Max camera depth sensor range - max distance of voxels to be considered for gain computation (double).
+* ```nbvp/gain/range``` : Max camera depth sensor range - max distance of voxels to be considered for gain computation [m] (double).
 * ```nbvp/gain/degressive_coeff``` : Coefficient lambda for penalizing cumulative traveled distance when calculating gain at each node (double).
 * ```nbvp/gain/degressive_switchoffLoops``` : Number of planning loops for which the degressive penalization remains active (int).
-* ```nbvp/tree/extension_range``` : Max extension range for new RRT branches (double).
+* ```nbvp/tree/extension_range``` : Max extension range for new RRT branches [m] (double).
 * ```nbvp/tree/exact_root``` : Start the newly sampled tree from the previous end point -true-, or from the current pose -false- (bool).
 * ```nbvp/tree/initial_iterations``` : Initial number of iterations for RRT creation (int).
 * ```nbvp/tree/cutoff_iterations``` : Cutoff number of iterations for exploration sampling, if no information gain higher than the zero-gain value has been found, sampling stops there (int). 
-* ```nbvp/dt``` : Path planning time step (double).
+* ```nbvp/dt``` : Path planning time step [s] (double).
 
 ### Belief-Space-Propagation (2nd Planning Layer) Parameters
 
@@ -44,14 +44,28 @@
 ### Initialization Parameters
 
 * ```init/softStart``` : Flag to clear -mark as *Free*- an extended bounding box around vehicle until first successful planning iteration - used when the camera depth sensor Field-of-View is limited and the view cone does not clear enough space for  collision-free planning to proceed given the system bounding box and overshoot safety thresholds (bool).
-* ```init/softStartMinZ``` : When soft start is active, allows clearing voxels only above this height level (double).
+* ```init/softStartMinZ``` : When soft start is active, allows clearing voxels only above this height level [m] (double).
 
-### Scenario Parameters
+### Exploration Parameters
 
-* ```bbx/minX``` : Minimum x-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/minY``` : Minimum y-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/minZ``` : Minimum z-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/maxX``` : Maximum x-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/maxY``` : Maximum y-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/maxZ``` : Maximum z-coordinate value of the scenario - bounds the gain computation and not the RRT planning (double).
-* ```bbx/softBounds``` : Bound the RRT planning too -false-, or only the gain computation -true- (bool).
+* ```bbx/minX``` : Minimum x-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/minY``` : Minimum y-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/minZ``` : Minimum z-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/maxX``` : Maximum x-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/maxY``` : Maximum y-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/maxZ``` : Maximum z-coordinate value of the scenario, bounds the RRT planning [m] (double).
+* ```bbx/explorationExtensionX``` : Extension for exploration along the x-coordinate, [minX-explorationExtensionX , maxX+explorationExtensionX] bounds the gain computation [m] (double). 
+* ```bbx/explorationExtensionY``` : Extension for exploration along the y-coordinate, [minY-explorationExtensionY , maxY+explorationExtensionY] bounds the gain computation [m] (double).
+* ```bbx/explorationMinZ``` : Minimum z-coordinate for exploration, bounds the gain computation [m] (double).
+* ```bbx/explorationMaxZ``` : Maximum z-coordinate for exploration, bounds the gain computation [m] (double).
+
+### Visualization Parameters
+
+* ```markers/planMarker_lifetime``` : Visualization lifetime of MarkerArray message corresponding to the full RRT of the Next-Best-View 1st planning layer [s] (double). 
+* ```markers/bestPlanMarker_lifetime``` : Visualization lifetime of MarkerArray message corresponding to the best RRT branch of the Next-Best-View 1st planning layer [s] (double). 
+* ```markers/replanMarker_lifetime``` : Visualization lifetime of MarkerArray message corresponding to the full RRT of the Belief-Space-Propagation 2nd planning layer [s] (double). 
+* ```markers/bestReplanMarker_lifetime```: Visualization lifetime of MarkerArray message corresponding to the best RRT branch of the Belief-Space-Propagation 2nd planning layer [s] (double). 
+
+### Mapping Parameters
+
+* ```pcl_throttle``` : Minimum time between subsequent pointcloud insertions [s] (double).
