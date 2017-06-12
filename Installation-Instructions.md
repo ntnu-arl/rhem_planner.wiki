@@ -1,4 +1,4 @@
-To use this pakage you will need a system with [ROS](http://wiki.ros.org/) (currently tested with Jade) with the [Octomap](http://wiki.ros.org/octomap) packages. Refer to the [ROS Tutorials](http://wiki.ros.org/ROS/Installation) for more information.
+To use this pakage you will need a system with [ROS](http://wiki.ros.org/ROS/Installation) (currently tested with Jade), with the [Octomap](http://wiki.ros.org/octomap) and [catkin_tools](http://catkin-tools.readthedocs.io/en/latest/installing.html) packages.
 
 To stage the planer stack you will need to setup a catkin workspace. Refer to the [catkin Tutorials](http://wiki.ros.org/catkin/Tutorials) for instructions.First, download the **rhem_planner** stack, with all its dependencies. To do that, navigate to the source folder of your catkin workspace and:
 
@@ -14,9 +14,8 @@ The **rhem_planner** stack also depends on [rovio_bsp](https://github.com/unr-ar
 
 (*Attention*: Sourcing the stack workspace will also source *rovio_bsp*, this will overlay any other version of *rovio* you might be using.) 
 
-
 Navigate back to your ros catkin workspace folder and proceed with a Release build:
 
 ```sh
-catkin_make -DCMAKE_BUILD_TYPE=Release
+catkin build --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
